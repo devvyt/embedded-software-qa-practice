@@ -25,27 +25,24 @@ class DeviceOne(BaseDriver):
 
     def get_amplitude(self) -> float:
         return float(self.raw_query("?AMP"))
-    
+
     def set_amplitude(self, volts: Any) -> str:
         return self.raw_query(f"!AMP {volts}")
 
     def get_offset(self) -> float:
         return float(self.raw_query("?OFF"))
-    
+
     def set_offset(self, volts: Any) -> str:
         return self.raw_query(f"!OFF {volts}")
 
     def get_output_enabled(self) -> int:
         return int(self.raw_query("?OUT"))
-    
+
     def set_output_enabled(self, state: Any) -> str:
         return self.raw_query(f"!OUT {state}")
 
     def get_waveform(self) -> int:
         return int(self.raw_query("?WVF"))
-    
+
     def set_waveform(self, mode: Any) -> str:
         return self.raw_query(f"!WVF {mode}")
-
-
-    
