@@ -5,7 +5,7 @@ from drivers.sim_driver import DeviceOne
 
 @pytest.fixture(scope="session")
 def manager():
-    manager = pyvisa.ResourceManager('@sim')
+    manager = pyvisa.ResourceManager("@sim")
     yield manager
     manager.close()
 
@@ -15,7 +15,7 @@ def device_one_connection(manager):
     resource = manager.open_resource(
         "USB0::0x1111::0x2222::0x1234::0::INSTR",
         read_termination="\n",
-        write_termination="\n"
+        write_termination="\n",
     )
     yield DeviceOne(resource)
     resource.close()
