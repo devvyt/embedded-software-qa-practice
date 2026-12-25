@@ -1,13 +1,5 @@
 import pytest
-
-
-FACTORY_DEFAULTS = {
-    "frequency": 100.0,
-    "amplitude": 1.0,
-    "offset": 0.0,
-    "output_enabled": 0,
-    "waveform": 0,
-}
+from shared_values import FACTORY_DEFAULTS, ALL_MALFORMED_VALUES
 
 
 def test_idn(device_one):
@@ -106,25 +98,7 @@ def test_frequency_out_of_range_values(device_one, frequency):
 
 @pytest.mark.parametrize(
     "frequency",
-    [
-        " ",
-        "",
-        None,
-        "abc",
-        "~!@#_",
-        "5.0a",
-        "f100.0",
-        "1.2.3",
-        "--50.0",
-        "+50.0",
-        ".5",
-        "5 0.0",
-        "a" * 1000,
-        float("nan"),
-        float("inf"),
-        float("-inf"),
-        True,
-    ],
+    ALL_MALFORMED_VALUES,
 )
 def test_frequency_malformed_values(device_one, frequency):
     device_one.set_frequency(50.0)
