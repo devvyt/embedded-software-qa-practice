@@ -1,6 +1,14 @@
 import pytest
 
 
+SINGLE_DIGIT_BUG = pytest.mark.xfail(
+    strict=True,
+    reason=(
+        "stringparser rejects single-digit ints for '{:.2f}' format "
+        "(https://github.com/hgrecco/stringparser/issues/6)"
+    ),
+)
+
 FACTORY_DEFAULTS = {
     "frequency": 100.0,
     "amplitude": 1.0,
