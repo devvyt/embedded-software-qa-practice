@@ -6,6 +6,7 @@ from shared_values import SINGLE_DIGIT_BUG, ALL_MALFORMED_VALUES
     "amplitude",
     [
         pytest.param(0, marks=SINGLE_DIGIT_BUG),
+        -0.0,
         0.0,
         0.01,
         5.0,
@@ -21,10 +22,10 @@ def test_amplitude_valid_values(device_one, amplitude):
 @pytest.mark.parametrize(
     "amplitude, expected_rounded_value",
     [
+        (0.001, 0.0),
         (5.125, 5.12),
         (5.126, 5.13),
         (5.375, 5.38),
-        (1.001, 1.0),
         (9.999, 10.0),
     ],
 )
@@ -45,7 +46,7 @@ def test_amplitude_rounding_and_precision(
         -0.001,
         10.001,
         10.01,
-        100.00,
+        100.0,
     ],
 )
 def test_amplitude_out_of_range_values(device_one, amplitude):
@@ -66,8 +67,8 @@ def test_amplitude_malformed_values(device_one, amplitude):
 @pytest.mark.parametrize(
     "amplitude",
     [
-        "1e3",
-        1e20,
+        "5e0",
+        1e-5,
     ],
 )
 def test_amplitude_rejects_scientific_notation(device_one, amplitude):
