@@ -3,7 +3,7 @@ from shared_values import SINGLE_DIGIT_BUG, ALL_MALFORMED_VALUES
 
 
 @pytest.mark.parametrize(
-    "amplitude",
+    "value",
     [
         pytest.param(0, marks=SINGLE_DIGIT_BUG),
         -0.0,
@@ -14,13 +14,13 @@ from shared_values import SINGLE_DIGIT_BUG, ALL_MALFORMED_VALUES
         10.0,
     ],
 )
-def test_amplitude_valid_values(device_one, amplitude):
-    assert device_one.set_amplitude(amplitude) == "OK"
-    assert device_one.get_amplitude() == pytest.approx(amplitude, rel=0, abs=1e-9)
+def test_amplitude_valid_values(device_one, value):
+    assert device_one.set_amplitude(value) == "OK"
+    assert device_one.get_amplitude() == pytest.approx(value, rel=0, abs=1e-9)
 
 
 @pytest.mark.parametrize(
-    "amplitude, expected_rounded_value",
+    "value, expected_rounded_value",
     [
         (0.001, 0.0),
         (5.125, 5.12),
@@ -29,17 +29,15 @@ def test_amplitude_valid_values(device_one, amplitude):
         (9.999, 10.0),
     ],
 )
-def test_amplitude_rounding_and_precision(
-    device_one, amplitude, expected_rounded_value
-):
-    assert device_one.set_amplitude(amplitude) == "OK"
+def test_amplitude_rounding_and_precision(device_one, value, expected_rounded_value):
+    assert device_one.set_amplitude(value) == "OK"
     assert device_one.get_amplitude() == pytest.approx(
         expected_rounded_value, rel=0, abs=1e-9
     )
 
 
 @pytest.mark.parametrize(
-    "amplitude",
+    "value",
     [
         -1.0,
         -0.01,
@@ -49,30 +47,30 @@ def test_amplitude_rounding_and_precision(
         100.0,
     ],
 )
-def test_amplitude_out_of_range_values(device_one, amplitude):
+def test_amplitude_out_of_range_values(device_one, value):
     device_one.set_amplitude(5.0)
 
-    assert device_one.set_amplitude(amplitude) == "ERROR"
+    assert device_one.set_amplitude(value) == "ERROR"
     assert device_one.get_amplitude() == pytest.approx(5.0)
 
 
-@pytest.mark.parametrize("amplitude", ALL_MALFORMED_VALUES)
-def test_amplitude_malformed_values(device_one, amplitude):
+@pytest.mark.parametrize("value", ALL_MALFORMED_VALUES)
+def test_amplitude_malformed_values(device_one, value):
     device_one.set_amplitude(5.0)
 
-    assert device_one.set_amplitude(amplitude) == "ERROR"
+    assert device_one.set_amplitude(value) == "ERROR"
     assert device_one.get_amplitude() == pytest.approx(5.0)
 
 
 @pytest.mark.parametrize(
-    "amplitude",
+    "value",
     [
         "5e0",
         1e-5,
     ],
 )
-def test_amplitude_rejects_scientific_notation(device_one, amplitude):
+def test_amplitude_rejects_scientific_notation(device_one, value):
     device_one.set_amplitude(5.0)
 
-    assert device_one.set_amplitude(amplitude) == "ERROR"
+    assert device_one.set_amplitude(value) == "ERROR"
     assert device_one.get_amplitude() == pytest.approx(5.0)

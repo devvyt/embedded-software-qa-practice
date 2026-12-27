@@ -3,7 +3,7 @@ from shared_values import SINGLE_DIGIT_BUG, ALL_MALFORMED_VALUES
 
 
 @pytest.mark.parametrize(
-    "offset",
+    "value",
     [
         pytest.param(0, marks=SINGLE_DIGIT_BUG),
         -0.0,
@@ -14,15 +14,15 @@ from shared_values import SINGLE_DIGIT_BUG, ALL_MALFORMED_VALUES
         10.0,
     ],
 )
-def test_offset_valid_values(device_one, offset):
+def test_offset_valid_values(device_one, value):
     device_one.set_offset(1.0)
 
-    assert device_one.set_offset(offset) == "OK"
-    assert device_one.get_offset() == pytest.approx(offset, rel=0, abs=1e-9)
+    assert device_one.set_offset(value) == "OK"
+    assert device_one.get_offset() == pytest.approx(value, rel=0, abs=1e-9)
 
 
 @pytest.mark.parametrize(
-    "offset, expected_rounded_value",
+    "value, expected_rounded_value",
     [
         (0.001, 0.0),
         (5.125, 5.12),
@@ -31,17 +31,17 @@ def test_offset_valid_values(device_one, offset):
         (9.999, 10.0),
     ],
 )
-def test_offset_rounding_and_precision(device_one, offset, expected_rounded_value):
+def test_offset_rounding_and_precision(device_one, value, expected_rounded_value):
     device_one.set_offset(1.0)
 
-    assert device_one.set_offset(offset) == "OK"
+    assert device_one.set_offset(value) == "OK"
     assert device_one.get_offset() == pytest.approx(
         expected_rounded_value, rel=0, abs=1e-9
     )
 
 
 @pytest.mark.parametrize(
-    "offset",
+    "value",
     [
         -1.0,
         -0.01,
@@ -51,24 +51,24 @@ def test_offset_rounding_and_precision(device_one, offset, expected_rounded_valu
         100.0,
     ],
 )
-def test_offset_out_of_range_values(device_one, offset):
+def test_offset_out_of_range_values(device_one, value):
     device_one.set_offset(5.0)
 
-    assert device_one.set_offset(offset) == "ERROR"
+    assert device_one.set_offset(value) == "ERROR"
     assert device_one.get_offset() == pytest.approx(5.0)
 
 
-@pytest.mark.parametrize("offset", ALL_MALFORMED_VALUES)
-def test_offset_malformed_values(device_one, offset):
+@pytest.mark.parametrize("value", ALL_MALFORMED_VALUES)
+def test_offset_malformed_values(device_one, value):
     device_one.set_offset(5.0)
 
-    assert device_one.set_offset(offset) == "ERROR"
+    assert device_one.set_offset(value) == "ERROR"
     assert device_one.get_offset() == pytest.approx(5.0)
 
 
-@pytest.mark.parametrize("offset", ["5e0", 1e-5])
-def test_offset_rejects_scientific_notation(device_one, offset):
+@pytest.mark.parametrize("value", ["5e0", 1e-5])
+def test_offset_rejects_scientific_notation(device_one, value):
     device_one.set_offset(5.0)
 
-    assert device_one.set_offset(offset) == "ERROR"
+    assert device_one.set_offset(value) == "ERROR"
     assert device_one.get_offset() == pytest.approx(5.0)

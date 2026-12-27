@@ -3,7 +3,7 @@ from shared_values import SINGLE_DIGIT_BUG, ALL_MALFORMED_VALUES
 
 
 @pytest.mark.parametrize(
-    "frequency",
+    "value",
     [
         pytest.param(1, marks=SINGLE_DIGIT_BUG),
         1.0,
@@ -13,13 +13,13 @@ from shared_values import SINGLE_DIGIT_BUG, ALL_MALFORMED_VALUES
         100_000.0,
     ],
 )
-def test_frequency_valid_values(device_one, frequency):
-    assert device_one.set_frequency(frequency) == "OK"
-    assert device_one.get_frequency() == pytest.approx(frequency, rel=0, abs=1e-9)
+def test_frequency_valid_values(device_one, value):
+    assert device_one.set_frequency(value) == "OK"
+    assert device_one.get_frequency() == pytest.approx(value, rel=0, abs=1e-9)
 
 
 @pytest.mark.parametrize(
-    "frequency, expected_rounded_value",
+    "value, expected_rounded_value",
     [
         (50.125, 50.12),
         (50.126, 50.13),
@@ -28,17 +28,15 @@ def test_frequency_valid_values(device_one, frequency):
         (99_999.999, 100_000.0),
     ],
 )
-def test_frequency_rounding_and_precision(
-    device_one, frequency, expected_rounded_value
-):
-    assert device_one.set_frequency(frequency) == "OK"
+def test_frequency_rounding_and_precision(device_one, value, expected_rounded_value):
+    assert device_one.set_frequency(value) == "OK"
     assert device_one.get_frequency() == pytest.approx(
         expected_rounded_value, rel=0, abs=1e-9
     )
 
 
 @pytest.mark.parametrize(
-    "frequency",
+    "value",
     [
         -1.0,
         -0.0,
@@ -50,33 +48,33 @@ def test_frequency_rounding_and_precision(
         100_000_000.0,
     ],
 )
-def test_frequency_out_of_range_values(device_one, frequency):
+def test_frequency_out_of_range_values(device_one, value):
     device_one.set_frequency(50.0)
 
-    assert device_one.set_frequency(frequency) == "FREQ_ERROR"
+    assert device_one.set_frequency(value) == "FREQ_ERROR"
     assert device_one.get_frequency() == pytest.approx(50.0)
 
 
 @pytest.mark.parametrize(
-    "frequency",
+    "value",
     ALL_MALFORMED_VALUES,
 )
-def test_frequency_malformed_values(device_one, frequency):
+def test_frequency_malformed_values(device_one, value):
     device_one.set_frequency(50.0)
 
-    assert device_one.set_frequency(frequency) == "ERROR"
+    assert device_one.set_frequency(value) == "ERROR"
     assert device_one.get_frequency() == pytest.approx(50.0)
 
 
 @pytest.mark.parametrize(
-    "frequency",
+    "value",
     [
         "1e3",
         1e20,
     ],
 )
-def test_frequency_rejects_scientific_notation(device_one, frequency):
+def test_frequency_rejects_scientific_notation(device_one, value):
     device_one.set_frequency(50.0)
 
-    assert device_one.set_frequency(frequency) == "ERROR"
+    assert device_one.set_frequency(value) == "ERROR"
     assert device_one.get_frequency() == pytest.approx(50.0)
