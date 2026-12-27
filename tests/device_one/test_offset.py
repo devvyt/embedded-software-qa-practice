@@ -1,5 +1,5 @@
 import pytest
-from shared_values import SINGLE_DIGIT_BUG, ALL_MALFORMED_VALUES
+from shared_values import SINGLE_DIGIT_BUG, MALFORMED_VALUES_FLOAT
 
 
 @pytest.mark.parametrize(
@@ -58,7 +58,7 @@ def test_offset_out_of_range_values(device_one, value):
     assert device_one.get_offset() == pytest.approx(5.0)
 
 
-@pytest.mark.parametrize("value", ALL_MALFORMED_VALUES)
+@pytest.mark.parametrize("value", MALFORMED_VALUES_FLOAT)
 def test_offset_malformed_values(device_one, value):
     device_one.set_offset(5.0)
 

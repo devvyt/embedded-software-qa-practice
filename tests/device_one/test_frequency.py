@@ -1,5 +1,5 @@
 import pytest
-from shared_values import SINGLE_DIGIT_BUG, ALL_MALFORMED_VALUES
+from shared_values import SINGLE_DIGIT_BUG, MALFORMED_VALUES_FLOAT
 
 
 @pytest.mark.parametrize(
@@ -57,7 +57,7 @@ def test_frequency_out_of_range_values(device_one, value):
 
 @pytest.mark.parametrize(
     "value",
-    ALL_MALFORMED_VALUES,
+    MALFORMED_VALUES_FLOAT,
 )
 def test_frequency_malformed_values(device_one, value):
     device_one.set_frequency(50.0)

@@ -28,17 +28,35 @@ _MALFORMED_VALUES_GROUPS = {
         "~!@#_",
         pytest.param("a" * 1000, id="long_text_1000"),
     ),
-    "num_and_text": (
+    "num_and_text_float": (
         "1.0a",
         "f1.0",
     ),
-    "bad_num": (
+    "num_and_text_int": (
+        "1a",
+        "f1",
+    ),
+    "bad_float": (
         "1.2.3",
         "--1.0",
         "+1.0",
+        "1.0 ",
+        " 1.0",
         ".1",
         "1 .0",
         "1,0",
+    ),
+    "bad_int": (
+        0.0,
+        0.5,
+        1.0,
+        "--1",
+        "+1",
+        " 1",
+        "1 ",
+        "0 1",
+        "1,0",
+        "1e0",
     ),
     "non_finite": (
         float("nan"),
@@ -48,6 +66,20 @@ _MALFORMED_VALUES_GROUPS = {
     "bool": (True, False),
 }
 
-ALL_MALFORMED_VALUES = tuple(
-    val for group in _MALFORMED_VALUES_GROUPS.values() for val in group
+MALFORMED_VALUES_FLOAT = (
+    *_MALFORMED_VALUES_GROUPS["empty"],
+    *_MALFORMED_VALUES_GROUPS["text"],
+    *_MALFORMED_VALUES_GROUPS["num_and_text_float"],
+    *_MALFORMED_VALUES_GROUPS["bad_float"],
+    *_MALFORMED_VALUES_GROUPS["non_finite"],
+    *_MALFORMED_VALUES_GROUPS["bool"],
+)
+
+MALFORMED_VALUES_INT = (
+    *_MALFORMED_VALUES_GROUPS["empty"],
+    *_MALFORMED_VALUES_GROUPS["text"],
+    *_MALFORMED_VALUES_GROUPS["num_and_text_int"],
+    *_MALFORMED_VALUES_GROUPS["bad_int"],
+    *_MALFORMED_VALUES_GROUPS["non_finite"],
+    *_MALFORMED_VALUES_GROUPS["bool"],
 )
